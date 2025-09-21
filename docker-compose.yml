@@ -11,7 +11,7 @@ services:
     build:
       context: .
       target: builder
-    command: sh -c "cargo install cargo-audit --version 0.17.6 --force && cargo audit"
+    command: sh -c "cargo install cargo-audit --version 0.16.0 --force && cargo audit"
     volumes:
       - .:/app
 
