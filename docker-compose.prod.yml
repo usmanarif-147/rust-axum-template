@@ -1,0 +1,10 @@
+services:
+  sample-service:
+    build: .
+    ports:
+      - "6002:6002"
+      - "6003:6003"
+    environment:
+      - PORT=6002
+      - GRPC_PORT=6003
+    restart: unless-stopped

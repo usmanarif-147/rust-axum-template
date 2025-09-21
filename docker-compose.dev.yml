@@ -1,0 +1,17 @@
+services:
+  sample-service-dev:
+    build:
+      context: .
+      target: builder
+    command: cargo watch --poll -w src -x run
+    ports:
+      - "${PORT}:${PORT}"
+      - "${GRPC_PORT}:${GRPC_PORT}"
+    environment:
+      - PORT=${PORT}
+      - GRPC_PORT=${GRPC_PORT}
+    volumes:
+      - .:/app
+      - cargo-cache:/usr/local/cargo/registry
+      - target-cache:/app/target
+    restart: unless-stopped

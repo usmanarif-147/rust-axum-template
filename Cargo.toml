@@ -1,0 +1,68 @@
+[package]
+name = "sample-service"
+version = "0.1.0"
+edition = "2021"
+
+#===============================================================================
+# RUNTIME DEPENDENCIES - Must-have crates for any microservice
+# These are equivalent to Laravel's core dependencies
+#===============================================================================
+[dependencies]
+
+# WEB FRAMEWORK (like Laravel's routing system)
+axum = "0.7.5"                                      # Modern web framework for routes & request handling (Laravel routes equivalent)
+tokio = { version = "1.37.0", features = ["full"] }   # Async runtime - like PHP-FPM/Nginx worker processes
+tower = "0.4.13"                                     # Service building blocks for middleware
+tower-http = { version = "0.5.2", features = ["fs"] } # HTTP utilities like static file serving
+
+# SERIALIZATION (like Laravel's JSON helpers)
+serde = { version = "1.0.197", features = ["derive"] }  # Serialization framework - converts structs to/from JSON
+serde_json = "1.0.115"                                  # JSON support - like Laravel's response()->json()
+
+# CONFIGURATION (like Laravel's config system)
+dotenvy = "0.15.7"  # Load environment variables from .env file (Laravel config equivalent)
+
+# LOGGING & OBSERVABILITY (like Laravel's logging)
+tracing = "0.1.40"                                           # Application-level tracing and logging
+tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }  # Tracing output handling with filtering
+
+# ERROR HANDLING (like Laravel's exceptions)
+thiserror = "1.0.58"  # Custom error types with automatic Display/Error trait implementations
+
+#===============================================================================
+# OPTIONAL DEPENDENCIES - Remove these for minimal template
+# Add back as needed for specific microservice requirements
+#===============================================================================
+
+# API DOCUMENTATION (like Laravel's API docs)
+utoipa = { version = "4.2.3", features = ["axum_extras"] }    # Compile-time OpenAPI spec generation
+utoipa-swagger-ui = { version = "6.0.0", features = ["axum"] } # Swagger UI integration
+
+# UTILITIES (commonly needed across microservices)
+uuid = { version = "1.8.0", features = ["v4", "serde"] }  # UUID generation for unique IDs
+chrono = { version = "0.4.35", features = ["serde"] }      # Date/time handling with serialization
+
+# gRPC SERVICES (for inter-service communication)
+tonic = "0.12.0"           # gRPC implementation for Rust
+tonic-reflection = "0.12.0" # gRPC reflection for service discovery
+prost = "0.13.1"            # Protocol Buffer implementation
+
+#===============================================================================
+# DEVELOPMENT DEPENDENCIES - Tools for development workflow
+# These help with development, testing, and code quality
+#===============================================================================
+[dev-dependencies]
+
+# TESTING UTILITIES
+tokio-test = "0.4.4"                                      # Testing utilities for async code
+tokio-stream = { version = "0.1.15", features = ["net"] }   # Stream utilities for testing
+
+# Note: Development tools (cargo-watch, cargo-audit, cargo-deny) are installed
+# globally in the Docker container via `cargo install` to avoid dependency conflicts.
+# See Dockerfile and docker-compose.yml for installation and usage.
+
+#===============================================================================
+# BUILD DEPENDENCIES - Code generation during build process
+#===============================================================================
+[build-dependencies]
+tonic-build = "0.12.0"  # Generates Rust code from .proto files during build

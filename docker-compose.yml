@@ -1,0 +1,29 @@
+services:
+  # Test runner service - runs all tests in Docker
+  sample-tests:
+    build:
+      context: .
+      target: builder
+    command: cargo test --lib -- --nocapture
+
+  # Security audit service
+  sample-audit:
+    build:
+      context: .
+      target: builder
+    command: sh -c "cargo install cargo-audit --version 0.17.6 --force && cargo audit"
+    volumes:
+      - .:/app
+
+  # Dependency policy check service
+  sample-deny:
+    build:
+      context: .
+      target: builder
+    command: sh -c "echo 'Due to version compatibility issues with Rust 1.82, cargo-deny is not pre-installed. Install manually if needed.'"
+    volumes:
+      - .:/app
+
+volumes:
+  cargo-cache:
+  target-cache:
